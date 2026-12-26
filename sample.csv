@@ -1,0 +1,13 @@
+date,owner,task,minutes,status,project
+2026-12-01,Alice,Prepare report,30,Done,Alpha
+2026-12-01,Bob,"Call, supplier",45,In Progress,Alpha
+2026-12-01," Alice ",Review report,15,Done,Alpha
+2026-12-01,Carol,Fix dashboard,0,Blocked,Beta
+2026-12-02,Bob,Update spec,60,Done,Beta
+2026-12-02,Alice,Deploy patch,510,In Progress,Alpha
+2026-12-02,Carol,Fix dashboard,30,Blocked,Beta
+2026-02-30,Alice,Correct date,20,Done,Alpha
+2026-12-02,,Missing owner,20,Done,Alpha
+2026-12-02,Bob,Negative minutes,-5,Done,Beta
+2026-12-02,Bob,Decimal minutes,15.5,Done,Beta
+2026-12-01,Alice,Prepare report,30,Done,Alpha
