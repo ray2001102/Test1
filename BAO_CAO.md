@@ -1,6 +1,6 @@
 # Báo cáo - (tên thí sinh)
 
-Phần có dấu (\*) phải tự viết, không giao cho AI.
+DucTM.
 
 ## 1. Requirement Check (\*) - phút 0-20
 
@@ -18,19 +18,19 @@ Dữ liệu mẫu: tổng phút =770.5p , hợp lệ =750p , lỗi =50.5p , tổ
 
 Tính lại khi làm test t01: tổng phút hợp lệ **720**, **8** bản ghi hợp lệ, **4** bản ghi lỗi, bỏ bản trùng còn **690**. Lần đầu sai vì cộng cả 50.5 phút của các dòng lỗi (720 + 50.5 = 770.5). Bản ghi ERROR: 8 (ngày 30/02 không có thật), 9 (thiếu owner), 10 (phút âm), 11 (phút thập phân), theo quy tắc 3 và 4.
 
-| Đầu vào cụ thể | Kết quả đúng | Vì sao AI dễ làm sai | Thực tế trên sản phẩm (điền sau) |
-| -------------- | ------------ | -------------------- | -------------------------------- |
-| `2026-02-30` | ERROR | Đúng dạng yyyy-mm-dd nhưng tháng 2 không có ngày 30 | Bản ghi 8 là ERROR (t01) |
-| `30.0`, `+30`, `1e2` (bổ sung sau khi xây) | ERROR | Hàm đổi số của JavaScript đọc được cả ba | Cả ba là ERROR (t08) |
-| Ba dòng 300, 300, 100 cùng người, việc, ngày (bổ sung sau khi xây) | Vừa trùng, vừa xung đột, vừa quá tải; 3 cảnh báo | Dễ bỏ dòng trùng ra trước khi xét xung đột và quá tải | Đúng 3 cảnh báo (t16) |
+| Đầu vào cụ thể                                                     | Kết quả đúng                                     | Vì sao AI dễ làm sai                                  | Thực tế trên sản phẩm (điền sau) |
+| ------------------------------------------------------------------ | ------------------------------------------------ | ----------------------------------------------------- | -------------------------------- |
+| `2026-02-30`                                                       | ERROR                                            | Đúng dạng yyyy-mm-dd nhưng tháng 2 không có ngày 30   | Bản ghi 8 là ERROR (t01)         |
+| `30.0`, `+30`, `1e2` (bổ sung sau khi xây)                         | ERROR                                            | Hàm đổi số của JavaScript đọc được cả ba              | Cả ba là ERROR (t08)             |
+| Ba dòng 300, 300, 100 cùng người, việc, ngày (bổ sung sau khi xây) | Vừa trùng, vừa xung đột, vừa quá tải; 3 cảnh báo | Dễ bỏ dòng trùng ra trước khi xét xung đột và quá tải | Đúng 3 cảnh báo (t16)            |
 
 ## 3. Error Analysis (\*)
 
-| Lỗi gặp khi xây dựng | Nguyên nhân gốc | Loại lỗi | Phát hiện bằng | Cách sửa |
-| -------------------- | --------------- | -------- | -------------- | -------- |
-| Dòng cộng in ra `[object HTMLButtonElement]` thay cho các số | Hàm `el()` trong `app.js` dùng `flat()`, chỉ trải một tầng mảng, trong khi các số hạng lồng hai tầng | giao diện | Ảnh chụp trang | Đổi thành `flat(Infinity)` |
-| Cột 510 phút hiện thấp hơn vạch 480 | Thêm khoảng đệm vào khung biểu đồ nên vạch và cột dùng hai chiều cao khác nhau | giao diện | Ảnh chụp bản điện thoại | Bỏ khoảng đệm, đo lại: cột 480 trùng vạch, cột 510 vượt vạch |
-| `sample.csv` báo sai cấu trúc | Lưu bằng Excel làm ngày thành `12/1/2026`; file còn có thêm cột `status` ghi chú | khác | So file với đề | Tạo lại file đúng như đề, test dùng dữ liệu ghi sẵn |
+| Lỗi gặp khi xây dựng                                         | Nguyên nhân gốc                                                                                      | Loại lỗi  | Phát hiện bằng          | Cách sửa                                                     |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- | --------- | ----------------------- | ------------------------------------------------------------ |
+| Dòng cộng in ra `[object HTMLButtonElement]` thay cho các số | Hàm `el()` trong `app.js` dùng `flat()`, chỉ trải một tầng mảng, trong khi các số hạng lồng hai tầng | giao diện | Ảnh chụp trang          | Đổi thành `flat(Infinity)`                                   |
+| Cột 510 phút hiện thấp hơn vạch 480                          | Thêm khoảng đệm vào khung biểu đồ nên vạch và cột dùng hai chiều cao khác nhau                       | giao diện | Ảnh chụp bản điện thoại | Bỏ khoảng đệm, đo lại: cột 480 trùng vạch, cột 510 vượt vạch |
+| `sample.csv` báo sai cấu trúc                                | Lưu bằng Excel làm ngày thành `12/1/2026`; file còn có thêm cột `status` ghi chú                     | khác      | So file với đề          | Tạo lại file đúng như đề, test dùng dữ liệu ghi sẵn          |
 
 Loại lỗi: ranh giới / ánh xạ dữ liệu / chuẩn hóa / lọc dữ liệu / lịch ngày / giao diện / hiểu sai yêu cầu / khác
 
